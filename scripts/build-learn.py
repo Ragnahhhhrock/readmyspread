@@ -91,6 +91,7 @@ def head(title, desc, path, *, og_type="website", og_img=DEFAULT_OG, tw_img=DEFA
   <script defer src="/js/analytics.js?v=20261102"></script>
   <script defer src="/js/share.js?v=20261102"></script>
   <script defer src="/js/menu.js?v=20261102"></script>{scripts}
+  <script defer src="https://sea.marcusholmes.me/s.js" data-t="88xdhr9c"></script>
 </head>
 <body class="landing">
   <div class="sky" aria-hidden="true"></div>
