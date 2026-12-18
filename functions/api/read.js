@@ -210,9 +210,11 @@ export async function onRequestPost({ request, env, waitUntil }) {
       body: JSON.stringify({
         model: env.ANTHROPIC_MODEL || DEFAULT_MODEL,
         max_tokens: 3000,
-        system: SYSTEM_PROMPT,
+        // Tools + system prompt are identical on every call: cache them (cached reads cost ~10% of input).
+        system: [{ type: "text", text: SYSTEM_PROMPT, cache_control: { type: "ephemeral" } }],
         tools: [TOOL],
-        tool_choice: { type: "auto" },
+        // Force the tool so no preamble text is generated (saves output tokens).
+        tool_choice: { type: "tool", name: TOOL.name },
         messages: [{
           role: "user",
           content: [
